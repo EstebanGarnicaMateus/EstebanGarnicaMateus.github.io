@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esteban Garnica Mateus — Physicist, Data &amp; Automation</title>
+  <meta name="description" content="Portfolio of Esteban Garnica Mateus: Physicist, Junior Data Analyst &amp; Process Automation. Python ETL, SQL, Power BI, Power Automate, Firebase, and Data Science projects." />
+  <meta name="author" content="Esteban Garnica Mateus" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="field-canvas" aria-hidden="true"></canvas>
+  <div class="paper-grid" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Esteban Garnica Mateus home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span class="brand-text">Esteban Garnica</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#credentials" data-i18n="nav.credentials">Credentials</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="#credentials" data-i18n="nav.credentials">Credentials</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Physics · Data Analysis · Automation</p>
+          <h1 class="hero-title">Esteban Garnica<br />Mateus</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">Physicist · Junior Data Analyst &amp; Process Automation</p>
+          <p class="hero-lead" data-i18n="hero.lead">
+            I graduated in Physics from Universidad Pedagógica y Tecnológica de Colombia (UPTC) and work across Python, SQL, Power BI, and Microsoft Power Automate. Most of my projects started from a concrete bottleneck: turning hours of manual reporting into clean scripts, checking messy datasets safely, or building small web tools people actually use.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Explore Projects</a>
+            <a href="assets/cv/Esteban_Garnica_CV_EN.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaCvEn">Download CV (EN)</a>
+            <a href="assets/cv/Esteban_Garnica_CV_ES.pdf" class="btn btn-ghost" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaCvEs">CV (ES)</a>
+          </div>
+
+          <div class="stack-line" aria-label="Core stack">
+            <span>Python</span>
+            <span>SQL</span>
+            <span>Power BI</span>
+            <span>Power Automate</span>
+            <span>Excel</span>
+            <span>Tableau</span>
+            <span>Firebase</span>
+            <span>LaTeX</span>
+          </div>
+        </div>
+
+        <aside class="hero-ledger reveal" aria-label="Key verified metrics">
+          <div class="ledger-header">
+            <span class="mono-label" data-i18n="hero.ledgerTitle">Field Notes · Verified Outcomes</span>
+            <span class="ledger-index">01—03</span>
+          </div>
+          <div class="metric-row">
+            <div class="metric-value">93<span class="metric-unit">%</span></div>
+            <div class="metric-body">
+              <strong data-i18n="metric1.label">Recurring time saved</strong>
+              <p data-i18n="metric1.desc">Monthly report prep and Teams scheduling cut from 30 hours to 2 hours.</p>
+            </div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-value">100<span class="metric-unit">+</span></div>
+            <div class="metric-body">
+              <strong data-i18n="metric2.label">Active users supported</strong>
+              <p data-i18n="metric2.desc">Around 100 students and 4 teachers using the internal Spark CEES Firebase app.</p>
+            </div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-value">5<span class="metric-unit">TB+</span></div>
+            <div class="metric-body">
+              <strong data-i18n="metric3.label">Storage audited offline</strong>
+              <p data-i18n="metric3.desc">Checked with SQLite (WAL), SHA-256, dry-run previews, and 0% accidental loss.</p>
+            </div>
+          </div>
+          <div class="ledger-footer">
+            <span data-i18n="hero.fieldHint">Move cursor gently to perturb the background dipole field.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="projects.eyebrow">Selected Archive · 19 Entries</p>
+            <h2 class="section-title" data-i18n="projects.title">Projects &amp; Notebooks</h2>
+          </div>
+          <p class="section-note" data-i18n="projects.note">
+            Automation tools, desktop utilities, mobile/3D builds, and data science notebooks. Click any card for architecture notes and direct links.
+          </p>
+        </div>
+
+        <div class="toolbar reveal">
+          <div class="filter-group" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter.all">All</button>
+            <button type="button" class="filter-btn" data-filter="automation" role="tab" aria-selected="false" data-i18n="filter.automation">Automation &amp; ETL</button>
+            <button type="button" class="filter-btn" data-filter="data" role="tab" aria-selected="false" data-i18n="filter.data">Data &amp; ML</button>
+            <button type="button" class="filter-btn" data-filter="edtech" role="tab" aria-selected="false" data-i18n="filter.edtech">EdTech &amp; Apps</button>
+            <button type="button" class="filter-btn" data-filter="extensions" role="tab" aria-selected="false" data-i18n="filter.extensions">Extensions &amp; 3D</button>
+          </div>
+
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+            <input type="search" id="project-search" class="search-input" placeholder="Search title or stack…" data-i18n-placeholder="search.placeholder" aria-label="Search projects" />
+          </div>
+        </div>
+
+        <div class="projects-count mono-label" id="projects-count">19 projects shown</div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <p class="empty-state" id="empty-state" hidden data-i18n="projects.empty">
+          No projects match that search or filter. Try clearing the search box.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section section-tinted" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="exp.eyebrow">Timeline · 2022–Present</p>
+            <h2 class="section-title" data-i18n="exp.title">Experience</h2>
+          </div>
+          <p class="section-note" data-i18n="exp.note">
+            Select any role to expand details, tools used, and concrete outcomes.
+          </p>
+        </div>
+
+        <div class="timeline" id="experience-timeline"></div>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="cred.eyebrow">Education &amp; Verification</p>
+            <h2 class="section-title" data-i18n="cred.title">Degree &amp; Certifications</h2>
+          </div>
+          <p class="section-note" data-i18n="cred.note">
+            Every specialization and language exam links directly to its official verification page.
+          </p>
+        </div>
+
+        <div class="education-card reveal">
+          <div class="edu-main">
+            <span class="mono-label" data-i18n="edu.dates">Feb 2016 — Dec 2023</span>
+            <h3 data-i18n="edu.degree">B.S. in Physics</h3>
+            <p class="edu-school">
+              <a href="https://www.uptc.edu.co/sitio" target="_blank" rel="noopener noreferrer">Universidad Pedagógica y Tecnológica de Colombia (UPTC)</a>
+            </p>
+            <p class="edu-detail" data-i18n="edu.detail">
+              Materials Physics research on cationic substitution in perovskite semiconductors (XRD, EDS, SEM, VSM). Presented results at the I Congreso Internacional de Ciencias Básicas “La ciencia en la frontera” (Sep 2023).
+            </p>
+          </div>
+          <div class="edu-meta">
+            <div class="meta-chip">
+              <span class="mono-label" data-i18n="edu.gpaLabel">Final Grade</span>
+              <strong>3.8 / 5.0</strong>
+            </div>
+            <div class="meta-chip">
+              <span class="mono-label" data-i18n="edu.langLabel">Languages</span>
+              <strong data-i18n="edu.langVal">ES Native · EN B2</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="certs-grid" id="certs-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-contact" id="contact">
+      <div class="container contact-inner reveal">
+        <div class="contact-copy">
+          <p class="eyebrow" data-i18n="contact.eyebrow">Open to Junior Remote Roles</p>
+          <h2 class="section-title" data-i18n="contact.title">Get in touch</h2>
+          <p class="contact-lead" data-i18n="contact.lead">
+            Available for junior opportunities in Data Analysis, Business Intelligence, Process Automation, EdTech operations, and STEM evaluation.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <button type="button" class="btn btn-primary" id="copy-email-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span data-i18n="contact.copyEmail">Copy egarnicamateus@gmail.com</span>
+          </button>
+          <a href="https://github.com/EstebanGarnicaMateus" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+          <a href="https://www.linkedin.com/in/esteban-garnica-mateus/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+          <a href="assets/cv/Esteban_Garnica_CV_EN.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="contact.cvEn">CV (EN)</a>
+          <a href="assets/cv/Esteban_Garnica_CV_ES.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="contact.cvEs">CV (ES)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono-label">© <span id="year">2026</span> Esteban Garnica Mateus</span>
+      <span class="mono-label" data-i18n="footer.note">Plain HTML, CSS &amp; JS · Live dipole vector field</span>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <dialog class="project-modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-surface">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">×</button>
+      <div class="modal-diagram" id="modal-diagram"></div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="tag" id="modal-category"></span>
+          <span class="mono-label" id="modal-year"></span>
+        </div>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <div class="modal-grid">
+          <div class="modal-block">
+            <h4 class="mono-label" data-i18n="modal.problem">Context / Problem</h4>
+            <p id="modal-problem"></p>
+          </div>
+          <div class="modal-block">
+            <h4 class="mono-label" data-i18n="modal.outcome">Outcome / What It Shows</h4>
+            <p id="modal-outcome"></p>
+          </div>
+        </div>
+
+        <div class="modal-block">
+          <h4 class="mono-label" data-i18n="modal.stack">Stack</h4>
+          <div class="tag-list" id="modal-stack"></div>
+        </div>
+
+        <div class="modal-footer" id="modal-links"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
