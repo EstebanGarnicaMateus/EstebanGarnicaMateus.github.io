@@ -733,81 +733,89 @@
     },
   ];
 
-  // Minimal technical SVG schematics (8A)
+  // Minimal technical SVG schematics (theme-aware via CSS variables)
   function renderProjectSvg(type) {
-    const stroke = '#1E4E79';
-    const accent = '#B8502A';
-    const muted = '#98A0AD';
+    const stroke = 'var(--svg-stroke)';
+    const accent = 'var(--svg-accent)';
+    const muted = 'var(--svg-muted)';
+    const surf = 'var(--svg-surface)';
+    const fill1 = 'var(--svg-fill-1)';
+    const fill2 = 'var(--svg-fill-2)';
+    const fill3 = 'var(--svg-fill-3)';
+    const text = 'var(--svg-text)';
+    const greenStroke = 'var(--svg-green-stroke)';
+    const greenFill = 'var(--svg-green-fill)';
+    const areaFill = 'var(--svg-area-fill)';
     const common = 'fill="none" stroke-linecap="round" stroke-linejoin="round"';
     const map = {
       etl: `<svg viewBox="0 0 280 96" ${common}>
-        <rect x="14" y="18" width="52" height="18" rx="3" stroke="${muted}" fill="#fff"/>
-        <rect x="14" y="42" width="52" height="18" rx="3" stroke="${muted}" fill="#fff"/>
-        <rect x="14" y="66" width="52" height="18" rx="3" stroke="${muted}" fill="#fff"/>
-        <text x="40" y="30" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="#525866">CSV</text>
-        <text x="40" y="54" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="#525866">PDF</text>
-        <text x="40" y="78" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="#525866">DOCX</text>
+        <rect x="14" y="18" width="52" height="18" rx="3" stroke="${muted}" fill="${surf}"/>
+        <rect x="14" y="42" width="52" height="18" rx="3" stroke="${muted}" fill="${surf}"/>
+        <rect x="14" y="66" width="52" height="18" rx="3" stroke="${muted}" fill="${surf}"/>
+        <text x="40" y="30" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="${text}">CSV</text>
+        <text x="40" y="54" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="${text}">PDF</text>
+        <text x="40" y="78" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="${text}">DOCX</text>
         <path d="M66 27 L104 48 M66 51 L104 48 M66 75 L104 48" stroke="${muted}" stroke-width="1.2"/>
-        <rect x="104" y="30" width="72" height="36" rx="5" stroke="${stroke}" stroke-width="1.5" fill="#E9F0F6"/>
+        <rect x="104" y="30" width="72" height="36" rx="5" stroke="${stroke}" stroke-width="1.5" fill="${fill1}"/>
         <text x="140" y="46" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono" fill="${stroke}">PYTHON ETL</text>
-        <text x="140" y="58" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="#525866">state log</text>
+        <text x="140" y="58" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="${text}">state log</text>
         <path d="M176 48 L206 34 M176 48 L206 62" stroke="${accent}" stroke-width="1.3"/>
-        <rect x="206" y="20" width="60" height="24" rx="3" stroke="${accent}" fill="#F9EDE8"/>
-        <rect x="206" y="52" width="60" height="24" rx="3" stroke="${stroke}" fill="#fff"/>
+        <rect x="206" y="20" width="60" height="24" rx="3" stroke="${accent}" fill="${fill2}"/>
+        <rect x="206" y="52" width="60" height="24" rx="3" stroke="${stroke}" fill="${surf}"/>
         <text x="236" y="35" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${accent}">FLOW JSON</text>
         <text x="236" y="67" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${stroke}">TEAMS</text>
       </svg>`,
       audit: `<svg viewBox="0 0 280 96" ${common}>
-        <ellipse cx="52" cy="30" rx="28" ry="10" stroke="${stroke}" stroke-width="1.4" fill="#E9F0F6"/>
+        <ellipse cx="52" cy="30" rx="28" ry="10" stroke="${stroke}" stroke-width="1.4" fill="${fill1}"/>
         <path d="M24 30 v34 c0 6 12 10 28 10 s28-4 28-10 V30" stroke="${stroke}" stroke-width="1.4"/>
         <text x="52" y="52" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${stroke}">SQLite</text>
         <path d="M80 48 H112" stroke="${muted}" stroke-width="1.3"/>
-        <rect x="112" y="22" width="68" height="52" rx="4" stroke="${stroke}" fill="#fff"/>
+        <rect x="112" y="22" width="68" height="52" rx="4" stroke="${stroke}" fill="${surf}"/>
         <text x="146" y="42" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="${stroke}">SHA-256</text>
         <line x1="124" y1="50" x2="168" y2="50" stroke="${muted}" stroke-dasharray="3 2"/>
         <text x="146" y="63" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="${accent}">dHash</text>
         <path d="M180 48 H210" stroke="${accent}" stroke-width="1.3"/>
-        <rect x="210" y="28" width="56" height="40" rx="4" stroke="${accent}" fill="#F9EDE8"/>
+        <rect x="210" y="28" width="56" height="40" rx="4" stroke="${accent}" fill="${fill2}"/>
         <text x="238" y="46" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${accent}">DRY-RUN</text>
-        <text x="238" y="59" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="#525866">UNDO LOG</text>
+        <text x="238" y="59" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="${text}">UNDO LOG</text>
       </svg>`,
       xml: `<svg viewBox="0 0 280 96" ${common}>
-        <rect x="18" y="24" width="68" height="48" rx="4" stroke="${muted}" fill="#fff"/>
-        <text x="52" y="45" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="#525866">&lt;xml/&gt;</text>
+        <rect x="18" y="24" width="68" height="48" rx="4" stroke="${muted}" fill="${surf}"/>
+        <text x="52" y="45" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="${text}">&lt;xml/&gt;</text>
         <text x="52" y="59" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="${muted}">Forms</text>
         <path d="M86 48 H120" stroke="${stroke}" stroke-width="1.3"/>
-        <circle cx="140" cy="48" r="20" stroke="${stroke}" fill="#E9F0F6" stroke-width="1.4"/>
+        <circle cx="140" cy="48" r="20" stroke="${stroke}" fill="${fill1}" stroke-width="1.4"/>
         <text x="140" y="51" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${stroke}">CLEAN</text>
         <path d="M160 48 H194" stroke="${accent}" stroke-width="1.3"/>
-        <rect x="194" y="22" width="68" height="52" rx="3" stroke="#2B5E38" fill="#EBF2EC"/>
-        <path d="M194 36 H262 M194 50 H262 M194 64 H262 M218 36 V74 M242 36 V74" stroke="#2B5E38" stroke-width="0.9"/>
-        <text x="228" y="32" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="#2B5E38">5 SHEETS</text>
+        <rect x="194" y="22" width="68" height="52" rx="3" stroke="${greenStroke}" fill="${greenFill}"/>
+        <path d="M194 36 H262 M194 50 H262 M194 64 H262 M218 36 V74 M242 36 V74" stroke="${greenStroke}" stroke-width="0.9"/>
+        <text x="228" y="32" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="${greenStroke}">5 SHEETS</text>
       </svg>`,
       desktop: `<svg viewBox="0 0 280 96" ${common}>
-        <rect x="44" y="14" width="192" height="68" rx="6" stroke="${stroke}" stroke-width="1.4" fill="#fff"/>
+        <rect x="44" y="14" width="192" height="68" rx="6" stroke="${stroke}" stroke-width="1.4" fill="${surf}"/>
         <line x1="44" y1="28" x2="236" y2="28" stroke="${muted}" stroke-width="1"/>
         <circle cx="56" cy="21" r="2.2" fill="${accent}"/>
         <circle cx="65" cy="21" r="2.2" fill="${muted}"/>
         <circle cx="74" cy="21" r="2.2" fill="${stroke}"/>
-        <rect x="58" y="36" width="76" height="36" rx="3" stroke="${stroke}" fill="#E9F0F6"/>
-        <rect x="146" y="36" width="76" height="36" rx="3" stroke="${muted}" stroke-dasharray="4 3" fill="#FAF9F6"/>
+        <rect x="58" y="36" width="76" height="36" rx="3" stroke="${stroke}" fill="${fill1}"/>
+        <rect x="146" y="36" width="76" height="36" rx="3" stroke="${muted}" stroke-dasharray="4 3" fill="${fill3}"/>
         <text x="96" y="57" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${stroke}">KEEP 98%</text>
         <text x="184" y="57" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${accent}">REVIEW</text>
       </svg>`,
       firebase: `<svg viewBox="0 0 280 96" ${common}>
-        <rect x="20" y="20" width="90" height="56" rx="5" stroke="${stroke}" fill="#fff"/>
+        <rect x="20" y="20" width="90" height="56" rx="5" stroke="${stroke}" fill="${surf}"/>
         <rect x="30" y="48" width="12" height="18" fill="${stroke}" opacity="0.7"/>
         <rect x="48" y="38" width="12" height="28" fill="${stroke}"/>
         <rect x="66" y="54" width="12" height="12" fill="${accent}"/>
         <rect x="84" y="33" width="12" height="33" fill="${stroke}" opacity="0.8"/>
         <path d="M110 48 H152" stroke="${muted}" stroke-width="1.3" stroke-dasharray="3 2"/>
-        <polygon points="184,18 214,68 154,68" stroke="${accent}" stroke-width="1.4" fill="#F9EDE8"/>
+        <polygon points="184,18 214,68 154,68" stroke="${accent}" stroke-width="1.4" fill="${fill2}"/>
         <text x="184" y="61" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="${accent}">DB</text>
-        <rect x="224" y="28" width="38" height="40" rx="4" stroke="${stroke}" fill="#E9F0F6"/>
+        <rect x="224" y="28" width="38" height="40" rx="4" stroke="${stroke}" fill="${fill1}"/>
         <text x="243" y="51" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${stroke}">100+</text>
       </svg>`,
       widgets: `<svg viewBox="0 0 280 96" ${common}>
-        <circle cx="80" cy="48" r="28" stroke="${stroke}" stroke-width="1.3" fill="#E9F0F6"/>
+        <circle cx="80" cy="48" r="28" stroke="${stroke}" stroke-width="1.3" fill="${fill1}"/>
         <polygon points="80,20 104,62 56,62" stroke="${accent}" stroke-width="1.3"/>
         <line x1="80" y1="20" x2="80" y2="62" stroke="${muted}" stroke-dasharray="3 2"/>
         <path d="M140 70 Q180 12 220 70 T260 28" stroke="${stroke}" stroke-width="1.6"/>
@@ -816,43 +824,43 @@
       </svg>`,
       grid8: `<svg viewBox="0 0 280 96" ${common}>
         <g transform="translate(96,10)">
-          <rect x="0" y="0" width="76" height="76" rx="4" stroke="${stroke}" stroke-width="1.3" fill="#fff"/>
+          <rect x="0" y="0" width="76" height="76" rx="4" stroke="${stroke}" stroke-width="1.3" fill="${surf}"/>
           ${[0,1,2,3].map(r => [0,1,2,3].map(c => {
             const on = (r === 1 && c < 3) || (r === 2 && c === 1) || (r === 0 && c === 3) || (r === 3 && c > 1);
-            return `<rect x="${4+c*17.5}" y="${4+r*17.5}" width="15" height="15" rx="2" fill="${on ? (r === 1 ? accent : stroke) : '#EFECE5'}" opacity="${on ? 0.85 : 0.7}"/>`;
+            return `<rect x="${4+c*17.5}" y="${4+r*17.5}" width="15" height="15" rx="2" fill="${on ? (r === 1 ? accent : stroke) : fill3}" opacity="${on ? 0.85 : 0.7}"/>`;
           }).join('')).join('')}
         </g>
-        <text x="52" y="51" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="#525866">8 × 8</text>
+        <text x="52" y="51" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="${text}">8 × 8</text>
         <text x="224" y="51" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="${stroke}">KOTLIN</text>
       </svg>`,
       stream: `<svg viewBox="0 0 280 96" ${common}>
-        <rect x="18" y="24" width="60" height="48" rx="4" stroke="${stroke}" fill="#E9F0F6"/>
+        <rect x="18" y="24" width="60" height="48" rx="4" stroke="${stroke}" fill="${fill1}"/>
         <text x="48" y="45" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${stroke}">DOM</text>
-        <text x="48" y="57" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="#525866">HLS/DASH</text>
+        <text x="48" y="57" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="${text}">HLS/DASH</text>
         <path d="M78 36 H118 M78 60 H118" stroke="${muted}" stroke-width="1.2"/>
-        <rect x="118" y="18" width="64" height="60" rx="4" stroke="${accent}" fill="#F9EDE8"/>
+        <rect x="118" y="18" width="64" height="60" rx="4" stroke="${accent}" fill="${fill2}"/>
         <text x="150" y="45" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${accent}">MV3</text>
-        <text x="150" y="58" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="#525866">Worker</text>
+        <text x="150" y="58" text-anchor="middle" font-size="7" font-family="JetBrains Mono" fill="${text}">Worker</text>
         <path d="M182 48 H208" stroke="${stroke}" stroke-width="1.3"/>
-        <rect x="208" y="28" width="54" height="40" rx="4" stroke="${stroke}" fill="#fff"/>
+        <rect x="208" y="28" width="54" height="40" rx="4" stroke="${stroke}" fill="${surf}"/>
         <text x="235" y="51" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="${stroke}">.ZIP</text>
       </svg>`,
       mesh3d: `<svg viewBox="0 0 280 96" ${common}>
         <g transform="translate(88,16)">
-          <polygon points="52,4 100,26 52,48 4,26" stroke="${stroke}" stroke-width="1.3" fill="#E9F0F6"/>
-          <polygon points="4,26 52,48 52,66 4,44" stroke="${stroke}" stroke-width="1.2" fill="#fff"/>
-          <polygon points="100,26 52,48 52,66 100,44" stroke="${accent}" stroke-width="1.2" fill="#F9EDE8"/>
+          <polygon points="52,4 100,26 52,48 4,26" stroke="${stroke}" stroke-width="1.3" fill="${fill1}"/>
+          <polygon points="4,26 52,48 52,66 4,44" stroke="${stroke}" stroke-width="1.2" fill="${surf}"/>
+          <polygon points="100,26 52,48 52,66 100,44" stroke="${accent}" stroke-width="1.2" fill="${fill2}"/>
           <circle cx="52" cy="18" r="5" fill="${accent}" opacity="0.8"/>
           <line x1="28" y1="15" x2="76" y2="37" stroke="${muted}" stroke-width="0.9"/>
         </g>
-        <text x="44" y="51" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="#525866">BPY</text>
+        <text x="44" y="51" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${text}">BPY</text>
         <text x="236" y="51" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono" fill="${stroke}">UNITY</text>
       </svg>`,
       bi: `<svg viewBox="0 0 280 96" ${common}>
-        <rect x="30" y="14" width="220" height="68" rx="5" stroke="${stroke}" fill="#fff"/>
-        <rect x="44" y="26" width="58" height="18" rx="2" fill="#E9F0F6" stroke="${stroke}" stroke-width="0.8"/>
-        <rect x="111" y="26" width="58" height="18" rx="2" fill="#F9EDE8" stroke="${accent}" stroke-width="0.8"/>
-        <rect x="178" y="26" width="58" height="18" rx="2" fill="#EFECE5" stroke="${muted}" stroke-width="0.8"/>
+        <rect x="30" y="14" width="220" height="68" rx="5" stroke="${stroke}" fill="${surf}"/>
+        <rect x="44" y="26" width="58" height="18" rx="2" fill="${fill1}" stroke="${stroke}" stroke-width="0.8"/>
+        <rect x="111" y="26" width="58" height="18" rx="2" fill="${fill2}" stroke="${accent}" stroke-width="0.8"/>
+        <rect x="178" y="26" width="58" height="18" rx="2" fill="${fill3}" stroke="${muted}" stroke-width="0.8"/>
         <path d="M46 72 L80 60 L118 66 L154 54 L192 61 L234 48" stroke="${stroke}" stroke-width="1.6"/>
         <circle cx="154" cy="54" r="3" fill="${accent}"/>
       </svg>`,
@@ -880,7 +888,7 @@
       line: `<svg viewBox="0 0 280 96" ${common}>
         <line x1="44" y1="74" x2="236" y2="74" stroke="${muted}" stroke-width="1"/>
         <path d="M48 64 L78 52 L106 58 L136 32 L166 42 L198 22 L230 30" stroke="${stroke}" stroke-width="1.8"/>
-        <path d="M48 64 L78 52 L106 58 L136 32 L166 42 L198 22 L230 30 L230 74 L48 74 Z" fill="#1E4E79" opacity="0.09" stroke="none"/>
+        <path d="M48 64 L78 52 L106 58 L136 32 L166 42 L198 22 L230 30 L230 74 L48 74 Z" fill="${areaFill}" stroke="none"/>
         <circle cx="136" cy="32" r="3.5" fill="${accent}"/>
         <circle cx="198" cy="22" r="3.5" fill="${accent}"/>
       </svg>`,
@@ -1197,26 +1205,44 @@
     function draw(now) {
       const t = now * 0.001;
       ctx.clearRect(0, 0, w, h);
-      const spacing = w < 700 ? 48 : 54;
-      const len = w < 700 ? 13 : 16;
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const spacing = w < 700 ? 92 : 106;
+      const len = w < 700 ? 28 : 34;
+      const headLen = w < 700 ? 7.5 : 9;
+      const headAngle = Math.PI / 6;
 
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.35;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
       for (let y = spacing * 0.5; y < h; y += spacing) {
         for (let x = spacing * 0.5; x < w; x += spacing) {
           const { ux, uy } = fieldAt(x, y, t);
-          const nearCursor = pointer.active ? Math.max(0, 1 - Math.hypot(x - pointer.x, y - pointer.y) / 260) : 0;
-          const alpha = 0.095 + nearCursor * 0.19;
-          ctx.strokeStyle = nearCursor > 0.35 ? `rgba(184, 80, 42, ${alpha.toFixed(3)})` : `rgba(30, 78, 121, ${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(x - ux * len * 0.45, y - uy * len * 0.45);
-          ctx.lineTo(x + ux * len * 0.55, y + uy * len * 0.55);
-          ctx.stroke();
+          const nearCursor = pointer.active ? Math.max(0, 1 - Math.hypot(x - pointer.x, y - pointer.y) / 280) : 0;
 
-          // subtle arrowhead dot
-          ctx.fillStyle = nearCursor > 0.35 ? `rgba(184, 80, 42, ${(alpha * 1.1).toFixed(3)})` : `rgba(30, 78, 121, ${(alpha * 0.9).toFixed(3)})`;
+          if (isLight) {
+            const alpha = 0.14 + nearCursor * 0.28;
+            ctx.strokeStyle = nearCursor > 0.35
+              ? `rgba(184, 80, 42, ${alpha.toFixed(3)})`
+              : `rgba(30, 78, 121, ${alpha.toFixed(3)})`;
+          } else {
+            const alpha = 0.16 + nearCursor * 0.42;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+          }
+
+          const sx = x - ux * len * 0.45;
+          const sy = y - uy * len * 0.45;
+          const tx = x + ux * len * 0.55;
+          const ty = y + uy * len * 0.55;
+          const ang = Math.atan2(uy, ux);
+
           ctx.beginPath();
-          ctx.arc(x + ux * len * 0.55, y + uy * len * 0.55, 1.05, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(tx, ty);
+          ctx.moveTo(tx - Math.cos(ang - headAngle) * headLen, ty - Math.sin(ang - headAngle) * headLen);
+          ctx.lineTo(tx, ty);
+          ctx.lineTo(tx - Math.cos(ang + headAngle) * headLen, ty - Math.sin(ang + headAngle) * headLen);
+          ctx.stroke();
         }
       }
 
@@ -1248,9 +1274,42 @@
     );
 
     requestAnimationFrame(draw);
+    return () => {
+      if (reduced) requestAnimationFrame(draw);
+    };
+  }
+
+  let redrawCanvas = () => {};
+  let theme = 'dark';
+  try {
+    theme = localStorage.getItem('egm_theme') === 'light' ? 'light' : 'dark';
+  } catch {}
+  const themeToggle = document.getElementById('theme-toggle');
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeToggle) {
+      const isDark = theme === 'dark';
+      const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('title', label);
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    }
+    redrawCanvas();
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('egm_theme', theme);
+      } catch {}
+      applyTheme();
+    });
   }
 
   document.getElementById('year').textContent = String(new Date().getFullYear());
   applyI18n();
-  initFieldCanvas();
+  redrawCanvas = initFieldCanvas() || (() => {});
+  applyTheme();
 })();
